@@ -140,6 +140,15 @@ This project uses an ESP32 and LDR sensor to monitor light intensity.
 
 ![ESP32 Level 4 Dashboard](level4_dashboard_evidence.png)
 
+## Power and Reliability Considerations
+
+- ESP32 can be powered using a USB supply.
+- Sensor readings are collected at regular intervals.
+- MQTT automatically reconnects when the connection is interrupted.
+- Offline readings are temporarily stored in RAM and published after reconnection.
+- The offline buffer has a capacity of 20 readings.
+- For real-world deployment, suitable power management and secure MQTT communication are recommended.
+
 
 
 
