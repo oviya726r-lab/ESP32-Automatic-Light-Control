@@ -48,3 +48,57 @@ Separate timer variables are used for each task. This allows the ESP32 to perfor
 UpStartInterns – Embedded Systems and IoT Internship
 
 **Level 2: Timers and Non-Blocking Code**
+
+
+## Level 3 – Network-Connected ESP32 Device
+
+### Project Description
+This project uses an ESP32 and an LDR sensor to monitor light intensity and publish sensor readings through Wi-Fi using MQTT.
+
+### Components
+- ESP32
+- LDR sensor
+- LED
+- Wokwi Simulator
+
+### Technologies
+- Arduino C++
+- Wi-Fi
+- MQTT
+- HiveMQ Public Broker
+
+### MQTT Configuration
+- Broker: `broker.hivemq.com`
+- Port: `1883`
+- Topic: `upstartinterns/esp32/ldr/oviya726r`
+
+### Features
+- Reads LDR values every 500 milliseconds.
+- Controls an LED based on the LDR reading.
+- Publishes sensor readings using MQTT.
+- Reconnects to Wi-Fi and MQTT when disconnected.
+- Stores readings in a temporary buffer when offline.
+- Sends buffered readings after reconnection.
+
+### Testing
+The project was tested using the Wokwi simulator and HiveMQ WebSocket Client. Incoming MQTT messages were successfully received.
+
+Example message:
+
+```json
+{"ldr":1001}
+```
+
+### Offline Buffer
+- Buffer capacity: 20 readings.
+- Buffered readings are sent after reconnection.
+- Buffer is stored in RAM and is cleared when the ESP32 restarts.
+
+### How to Run
+1. Open the Wokwi project.
+2. Install the PubSubClient library.
+3. Start the simulation.
+4. Open the Serial Monitor.
+5. Connect to the HiveMQ public broker.
+6. Subscribe to the MQTT topic listed above.
+7. Observe incoming LDR readings.
