@@ -102,3 +102,22 @@ Example message:
 5. Connect to the HiveMQ public broker.
 6. Subscribe to the MQTT topic listed above.
 7. Observe incoming LDR readings.
+
+
+
+```mermaid
+flowchart TD
+    A[LDR Sensor] --> B[ESP32]
+    B --> C[Wi-Fi]
+    C --> D[MQTT Broker - HiveMQ]
+    D --> E[Node-RED]
+    E --> F[LDR Value Gauge]
+    E --> G[LED ON/OFF Status]
+    E --> H[MQTT Connection Status]
+    E --> I[LDR History Chart]
+    B --> J[LED]
+    ```
+
+
+
+
