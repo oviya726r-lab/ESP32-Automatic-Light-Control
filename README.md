@@ -115,8 +115,25 @@ flowchart TD
     E --> G[LED ON/OFF Status]
     E --> H[MQTT Connection Status]
     E --> I[LDR History Chart]
-    B --> J[LED]
-    ```
+    B --> J[LED] ```
+
+    ## Level 4 – IoT Dashboard Integration
+
+This project uses an ESP32 and LDR sensor to monitor light intensity.
+
+### Features
+- Live LDR value monitoring.
+- LED ON/OFF status.
+- MQTT connection status.
+- Real-time LDR history chart.
+
+### Technologies Used
+- ESP32
+- LDR Sensor
+- Arduino IDE
+- Wi-Fi
+- MQTT (HiveMQ)
+- Node-RED Dashboard 2.0
 
 
 
