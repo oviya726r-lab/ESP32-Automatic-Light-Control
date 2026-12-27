@@ -136,6 +136,10 @@ This project uses an ESP32 and LDR sensor to monitor light intensity.
 - MQTT (HiveMQ)
 - Node-RED Dashboard 2.0
 
+### Dashboard Evidence
+
+![ESP32 Level 4 Dashboard](level4_dashboard_evidence.png)
+
 
 
 
