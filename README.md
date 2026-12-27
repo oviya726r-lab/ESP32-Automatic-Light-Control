@@ -169,5 +169,16 @@ This project uses an ESP32 and LDR sensor to monitor light intensity.
 7. The dashboard displays live sensor values, LED status, MQTT status and LDR history.
 
 
+## How to Run the Dashboard
+
+1. Install Node.js.
+2. Install Node-RED.
+3. Install the FlowFuse Dashboard 2.0 package.
+4. Start Node-RED.
+5. Import the `flows.json` file.
+6. Deploy the flow.
+7. Open http://localhost:1880/dashboard/ in a browser.
+
+
 
 
