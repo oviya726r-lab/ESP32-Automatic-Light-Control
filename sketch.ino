@@ -9,6 +9,7 @@ const unsigned long ldrInterval = 500;
 const unsigned long printInterval = 1500;
 
 int ldrValue = 0;
+bool ledStatus = false;
 
 void setup()
 {
@@ -20,7 +21,7 @@ void loop()
 {
     unsigned long currentTime = millis();
 
-    // Task 1: Read LDR and control LED every 500 ms
+    // Read LDR and control LED every 500 ms
     if (currentTime - previousLdrTime >= ldrInterval)
     {
         previousLdrTime = currentTime;
@@ -30,24 +31,31 @@ void loop()
         if (ldrValue < 2000)
         {
             digitalWrite(LED_PIN, HIGH);
+            ledStatus = true;
         }
         else
         {
             digitalWrite(LED_PIN, LOW);
+            ledStatus = false;
         }
     }
 
+    // Print values and LED status every 1500 ms
     if (currentTime - previousPrintTime >= printInterval)
     {
         previousPrintTime = currentTime;
 
         Serial.print("LDR Value: ");
         Serial.println(ldrValue);
+
+        if (ledStatus == true)
+        {
+            Serial.println("LIGHT ON");
+        }
+        else
+        {
+            Serial.println("LIGHT OFF");
+        }
     }
 }
-
-    Serial.println("LIGHT ON");
-  }
-  Serial.println((a));
-  delay(10); // this speeds up the simulation
-}
+ 
