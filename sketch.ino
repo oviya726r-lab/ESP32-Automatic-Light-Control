@@ -1,25 +1,51 @@
-int LDRPIN=2;
-int LEDPIN=4;
 
-void setup() {
-  // put your setup code here, to run once:
-  Serial.begin(115200);
-  Serial.println("Hello, ESP32!");
-  pinMode(LDRPIN,INPUT);
-  pinMode(LEDPIN,OUTPUT);
+#define LDR_PIN 2
+#define LED_PIN 4
+
+unsigned long previousLdrTime = 0;
+unsigned long previousPrintTime = 0;
+
+const unsigned long ldrInterval = 500;
+const unsigned long printInterval = 1500;
+
+int ldrValue = 0;
+
+void setup()
+{
+    Serial.begin(115200);
+    pinMode(LED_PIN, OUTPUT);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-  int a=analogRead(LDRPIN);
-  Serial.println(a);
-  if(a>2000)
-  {
-    digitalWrite(LEDPIN,LOW);
-    Serial.println("LIGHT OFF");
-  }
-  else{
-    digitalWrite(LEDPIN,HIGH);
+void loop()
+{
+    unsigned long currentTime = millis();
+
+    // Task 1: Read LDR and control LED every 500 ms
+    if (currentTime - previousLdrTime >= ldrInterval)
+    {
+        previousLdrTime = currentTime;
+
+        ldrValue = analogRead(LDR_PIN);
+
+        if (ldrValue < 2000)
+        {
+            digitalWrite(LED_PIN, HIGH);
+        }
+        else
+        {
+            digitalWrite(LED_PIN, LOW);
+        }
+    }
+
+    if (currentTime - previousPrintTime >= printInterval)
+    {
+        previousPrintTime = currentTime;
+
+        Serial.print("LDR Value: ");
+        Serial.println(ldrValue);
+    }
+}
+
     Serial.println("LIGHT ON");
   }
   Serial.println((a));
