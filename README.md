@@ -158,5 +158,16 @@ This project uses an ESP32 and LDR sensor to monitor light intensity.
 - Dashboard access should be protected with authentication.
 
 
+  ## Project Workflow
+
+1. The LDR sensor detects the surrounding light intensity.
+2. ESP32 reads the analog sensor value.
+3. ESP32 controls the LED based on the light threshold.
+4. ESP32 sends sensor readings through Wi-Fi using MQTT.
+5. HiveMQ receives the published sensor data.
+6. Node-RED processes the MQTT messages.
+7. The dashboard displays live sensor values, LED status, MQTT status and LDR history.
+
+
 
 
