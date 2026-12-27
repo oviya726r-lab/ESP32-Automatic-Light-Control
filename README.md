@@ -149,6 +149,14 @@ This project uses an ESP32 and LDR sensor to monitor light intensity.
 - The offline buffer has a capacity of 20 readings.
 - For real-world deployment, suitable power management and secure MQTT communication are recommended.
 
+  ## Security Considerations
+
+- The project uses a public MQTT broker for demonstration.
+- No private passwords or API keys are stored in the public GitHub repository.
+- Wokwi uses the demo Wi-Fi network.
+- For real-world deployment, MQTT authentication and TLS encryption should be enabled.
+- Dashboard access should be protected with authentication.
+
 
 
 
