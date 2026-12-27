@@ -115,7 +115,8 @@ flowchart TD
     E --> G[LED ON/OFF Status]
     E --> H[MQTT Connection Status]
     E --> I[LDR History Chart]
-    B --> J[LED] ```
+    B --> J[LED]
+```
 
     ## Level 4 – IoT Dashboard Integration
 
