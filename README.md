@@ -121,6 +121,8 @@ flowchart TD
     B --> J[LED]
 ```
 
+    
+    
     ## Level 4 – Dashboard Integration
 
 This project uses an ESP32 and LDR sensor to monitor light intensity.
