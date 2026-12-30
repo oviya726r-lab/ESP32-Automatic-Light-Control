@@ -105,12 +105,15 @@ Example message:
 
 
 
+
+### System Architecture
+
 ```mermaid
 flowchart TD
     A[LDR Sensor] --> B[ESP32]
     B --> C[Wi-Fi]
     C --> D[MQTT Broker - HiveMQ]
-    D --> E[Node-RED]
+    D --> E[Node-RED Dashboard]
     E --> F[LDR Value Gauge]
     E --> G[LED ON/OFF Status]
     E --> H[MQTT Connection Status]
@@ -118,7 +121,7 @@ flowchart TD
     B --> J[LED]
 ```
 
-    ## Level 4 – IoT Dashboard Integration
+    ## Level 4 – Dashboard Integration
 
 This project uses an ESP32 and LDR sensor to monitor light intensity.
 
